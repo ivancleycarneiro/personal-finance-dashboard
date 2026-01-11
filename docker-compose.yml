@@ -1,0 +1,48 @@
+services:
+  # Banco de Dados PostgreSQL
+  db:
+    image: postgres:15-alpine
+    container_name: financas-db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: financas_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/init.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: always
+
+  # API Node.js
+  api:
+    build: ./backend
+    image: financas-api
+    container_name: financas-api
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://admin:password123@db:5432/financas_db
+      PORT: 3000
+      GOOGLE_CLIENT_ID: 419511179273-th6mc70ba124kgureja0d83usrth97pi.apps.googleusercontent.com
+      EMAIL_PASS: "mibk pwrb ebjy odel"
+      EMAIL_USER: "ivancley@gmail.com"
+    depends_on:
+      - db
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+
+    restart: always
+
+  # Painel de Administração do Banco
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - 8080:8080
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:

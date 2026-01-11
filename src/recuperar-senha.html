@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar Senha - Personal Finance</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+</head>
+
+<body>
+    <div class="auth-page">
+        <div class="auth-container">
+            <!-- Logo -->
+            <div class="text-center mb-8">
+                <div class="auth-logo">💰</div>
+                <h1 class="auth-brand">Personal Finance</h1>
+            </div>
+
+            <!-- Card de Recuperação -->
+            <div class="auth-card animate-fadeIn">
+                <div class="auth-header">
+                    <h2>Recuperar Senha</h2>
+                    <p>Informe seu e-mail para receber as instruções.</p>
+                </div>
+
+                <!-- Formulário -->
+                <form id="recoverForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="email" class="form-label required">Email</label>
+                        <div class="input-group">
+                            <span class="input-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path
+                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                    </path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </span>
+                            <input type="email" id="email" name="email" class="form-input" placeholder="seu@email.com"
+                                required>
+                        </div>
+                        <span class="form-error" id="emailError"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block btn-lg" id="sendBtn">
+                        <span>Enviar Link</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+
+                    <!-- Feedback de Sucesso (oculto) -->
+                    <div class="alert alert-success mt-4 d-none" id="successMessage">
+                        <span class="alert-icon">✅</span>
+                        <div class="alert-content">
+                            <span>E-mail enviado! Verifique sua caixa de entrada.</span>
+                        </div>
+                    </div>
+
+                    <!-- Feedback de Erro (oculto) -->
+                    <div class="alert alert-danger mt-4 d-none" id="errorMessage">
+                        <span class="alert-icon">⚠️</span>
+                        <div class="alert-content">
+                            <span id="errorText">Erro ao enviar.</span>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Divider -->
+                <div class="divider">
+                    <span class="divider-text"></span>
+                </div>
+
+                <p class="text-center mt-4">
+                    <a href="login.html" class="text-secondary hover:text-primary">← Voltar para Login</a>
+                </p>
+            </div>
+
+            <p class="text-center text-muted text-sm mt-6">
+                © 2026 Personal Finance
+            </p>
+        </div>
+    </div>
+
+    <style>
+        .auth-logo {
+            font-size: 4rem;
+            margin-bottom: var(--space-4);
+            animation: bounce 2s infinite;
+        }
+
+        .auth-brand {
+            font-size: var(--text-3xl);
+            font-weight: var(--font-bold);
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: var(--space-2);
+        }
+
+        .auth-header h2 {
+            font-size: var(--text-xl);
+            margin-bottom: var(--space-1);
+        }
+
+        .auth-form {
+            margin-top: var(--space-6);
+        }
+    </style>
+
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('recoverForm');
+            const emailInput = document.getElementById('email');
+            const successMsg = document.getElementById('successMessage');
+            const errorMsg = document.getElementById('errorMessage');
+            const sendBtn = document.getElementById('sendBtn');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = emailInput.value.trim();
+
+                // Simulação de envio
+                sendBtn.disabled = true;
+                sendBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Enviando...';
+                errorMsg.classList.add('d-none');
+                successMsg.classList.add('d-none');
+
+                setTimeout(() => {
+                    // Verifica no Storage se o usuário existe (Opcional, mas legal para simular realismo)
+                    const users = JSON.parse(localStorage.getItem('pf_users') || '[]');
+                    const userExists = users.some(u => u.email === email);
+
+                    if (userExists) {
+                        successMsg.classList.remove('d-none');
+                        form.reset();
+                    } else {
+                        // Por segurança, muitas vezes não se avisa, mas no MVP vamos avisar ou simular sucesso também?
+                        // Vamos simular sucesso genérico por segurança.
+                        // "Se o e-mail estiver cadastrado, você receberá um link."
+                        successMsg.classList.remove('d-none');
+                        successMsg.querySelector('.alert-content span').textContent = 'Se este e-mail estiver cadastrado, você receberá o link em breve.';
+                        form.reset();
+                    }
+
+                    sendBtn.disabled = false;
+                    sendBtn.innerHTML = '<span>Enviar Novamente</span>';
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+
+</html>

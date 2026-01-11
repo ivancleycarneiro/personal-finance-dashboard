@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orçamentos - Personal Finance</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+
+    <style>
+        .budget-card {
+            margin-bottom: 0;
+            transition: transform 0.2s;
+        }
+
+        .budget-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-4);
+        }
+
+        .cat-info {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+
+        .cat-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-lg);
+            font-size: 1.5rem;
+        }
+
+        .budget-input {
+            text-align: right;
+            border: 1px solid var(--border-color);
+            background: var(--bg-default);
+            color: var(--text-primary);
+            padding: var(--space-2);
+            border-radius: var(--radius-md);
+            width: 140px;
+            font-weight: 600;
+        }
+
+        .budget-input:focus {
+            border-color: var(--color-primary);
+            outline: none;
+        }
+
+        .budget-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--space-2);
+            font-size: var(--text-sm);
+        }
+
+        .progress-bar-container {
+            height: 10px;
+            background: var(--bg-default);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            margin-bottom: var(--space-2);
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: var(--radius-full);
+        }
+
+        .progress-bar.success {
+            background: var(--color-success);
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+        }
+
+        .progress-bar.warning {
+            background: var(--color-warning);
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
+        }
+
+        .progress-bar.danger {
+            background: var(--color-danger);
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+        }
+
+        .progress-bar.neutral {
+            background: var(--text-muted);
+            opacity: 0.3;
+        }
+
+        .budget-status {
+            text-align: right;
+            font-size: var(--text-xs);
+            color: var(--text-muted);
+            min-height: 1.5em;
+        }
+
+        /* Grid Layout */
+        .budgets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: var(--space-6);
+        }
+
+        @media (max-width: 768px) {
+            .budgets-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <span style="font-size: 2rem;">💰</span>
+                <h1>Finance</h1>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="index.html" class="nav-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="transacoes.html" class="nav-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <line x1="12" y1="1" x2="12" y2="23"></line>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                            <span>Transações</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="orcamentos.html" class="nav-item active">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+                                <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+                            </svg>
+                            <span>Orçamentos</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="login.html" class="nav-item" id="logoutBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    <span>Sair</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left d-flex align-center gap-4">
+                    <button class="btn-icon btn-ghost d-none" id="menuToggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                    <div>
+                        <h2 class="header-title m-0">Orçamentos Mensais</h2>
+                        <p class="header-subtitle text-muted text-sm m-0">Defina limites e controle gastos por categoria
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="header-right d-flex align-center gap-4">
+                    <input type="month" class="form-input" id="budgetMonth">
+
+                    <!-- User Dropdown (Adicionado) -->
+                    <div class="user-dropdown-container" id="userMenuBtn">
+                        <div class="d-flex align-center gap-3">
+                            <div class="avatar" id="userAvatar">
+                                <span id="userInitials">U</span>
+                            </div>
+                        </div>
+
+                        <!-- Dropdown Menu -->
+                        <div class="user-dropdown-menu" id="userMenu">
+                            <div class="dropdown-header">
+                                <span class="dropdown-user-name" id="dropdownUserName">Usuário</span>
+                                <span class="dropdown-user-email" id="dropdownUserEmail">email@exemplo.com</span>
+                            </div>
+
+                            <a href="perfil.html" class="dropdown-item">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                                Meu Perfil
+                            </a>
+
+
+                            <div class="dropdown-divider"></div>
+
+                            <a href="#" class="dropdown-item text-danger" onclick="Auth.logout()">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                    <polyline points="16 17 21 12 16 7"></polyline>
+                                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                                </svg>
+                                Sair
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    const btn = document.getElementById('userMenuBtn');
+                    const menu = document.getElementById('userMenu');
+                    if (btn && menu) {
+                        btn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            menu.classList.toggle('show');
+                        });
+                        document.addEventListener('click', () => {
+                            menu.classList.remove('show');
+                        });
+                        const user = (typeof Auth.getCurrentUser === 'function') ? Auth.getCurrentUser() : Auth.getSession();
+                        if (user) {
+                            const emailEl = document.getElementById('dropdownUserEmail');
+                            const nameEl = document.getElementById('dropdownUserName');
+                            if (emailEl) emailEl.textContent = user.email;
+                            if (nameEl) nameEl.textContent = user.name;
+                            // Update initials if on orcamentos (it has simpler avatar logic)
+                            const initialsEl = document.getElementById('userInitials');
+                            if (initialsEl && Auth.getInitials) initialsEl.textContent = Auth.getInitials(user.name);
+                        }
+                    }
+                });
+            </script>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <div class="budgets-grid animate-fadeIn" id="budgetsContainer">
+                    <!-- Cards will be populated here -->
+                    <div class="d-flex align-center justify-center p-8 text-muted">
+                        Carregando orçamentos...
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/budgets.js"></script>
+    <script src="js/seed-data.js"></script>
+    <script src="js/theme.js"></script>
+    <script>
+        // Menu toggle mobile helper (inline para garantir)
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        if (menuToggle && sidebar) {
+            menuToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('open');
+            });
+        }
+    </script>
+</body>
+
+</html>

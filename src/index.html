@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dashboard - Personal Finance - Controle suas finanças pessoais">
+    <meta name="keywords" content="dashboard, finanças, controle financeiro, receitas, despesas">
+    <meta name="author" content="Personal Finance">
+
+    <title>Dashboard - Personal Finance</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <span style="font-size: 2rem;">💰</span>
+                <h1>Finance</h1>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="index.html" class="nav-item active">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="transacoes.html" class="nav-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <line x1="12" y1="1" x2="12" y2="23"></line>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                            <span>Transações</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="orcamentos.html" class="nav-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+                                <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+                            </svg>
+                            <span>Orçamentos</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="login.html" class="nav-item" id="logoutBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    <span>Sair</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left d-flex align-center gap-4">
+                    <button class="btn-icon btn-ghost d-none" id="menuToggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                    <div>
+                        <h2 class="header-title m-0">Dashboard</h2>
+                        <p class="header-subtitle text-muted text-sm m-0">Visão geral das suas finanças</p>
+                    </div>
+                </div>
+
+
+
+                <div class="header-right d-flex align-center gap-4">
+                    <!-- Mês/Ano Selector -->
+                    <select class="form-input form-select" id="monthSelector" style="width: auto;">
+                        <option value="2026-02">Fevereiro 2026</option>
+                        <option value="2026-01" selected>Janeiro 2026</option>
+                        <option value="2025-12">Dezembro 2025</option>
+                        <option value="2025-11">Novembro 2025</option>
+                        <option value="2025-10">Outubro 2025</option>
+                    </select>
+
+                    <!-- User Dropdown -->
+                    <div class="user-dropdown-container" id="userMenuBtn">
+                        <div class="d-flex align-center gap-3">
+                            <div class="avatar" id="userAvatar">
+                                <span id="userInitials">U</span>
+                            </div>
+                            <div class="d-none d-md-block">
+                                <span class="text-sm font-medium" id="userName">Usuário</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="text-muted ml-1">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Dropdown Menu -->
+                        <div class="user-dropdown-menu" id="userMenu">
+                            <div class="dropdown-header">
+                                <span class="dropdown-user-name" id="dropdownUserName">Usuário</span>
+                                <span class="dropdown-user-email" id="dropdownUserEmail">email@exemplo.com</span>
+                            </div>
+
+                            <a href="perfil.html" class="dropdown-item">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                                Meu Perfil
+                            </a>
+
+
+                            <div class="dropdown-divider"></div>
+
+                            <a href="#" class="dropdown-item text-danger" onclick="Auth.logout()">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                    <polyline points="16 17 21 12 16 7"></polyline>
+                                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                                </svg>
+                                Sair
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <script>
+                // Script simples para dropdown (pode ser movido para arquivo dedicado depois)
+                document.addEventListener('DOMContentLoaded', () => {
+                    const btn = document.getElementById('userMenuBtn');
+                    const menu = document.getElementById('userMenu');
+
+                    if (btn && menu) {
+                        btn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            menu.classList.toggle('show');
+                        });
+
+                        // Fecha ao clicar fora
+                        document.addEventListener('click', () => {
+                            menu.classList.remove('show');
+                        });
+
+                        // Preenche dados extras se Auth estiver disponível
+                        const user = (typeof Auth.getCurrentUser === 'function') ? Auth.getCurrentUser() : Auth.getSession();
+                        if (user) {
+                            const emailEl = document.getElementById('dropdownUserEmail');
+                            const nameEl = document.getElementById('dropdownUserName');
+                            if (emailEl) emailEl.textContent = user.email;
+                            if (nameEl) nameEl.textContent = user.name;
+                        }
+                    }
+                });
+            </script>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Greeting Section -->
+                <section class="greeting-section mb-8 animate-fadeIn">
+                    <div class="health-card positive" id="healthCard">
+                        <div class="health-icon">💚</div>
+                        <h3 class="health-message" id="healthMessage">Sua saúde financeira está ÓTIMA!</h3>
+                        <p class="health-description" id="healthDescription">
+                            Você está com saldo positivo. Continue assim!
+                        </p>
+                        <div class="health-meta mt-4">
+                            <span class="badge badge-success" id="healthBadge">
+                                <span>📈 Saldo Positivo</span>
+                            </span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Stats Cards -->
+                <section class="stats-section mb-8">
+                    <div class="cards-grid cards-grid-3">
+                        <!-- Saldo -->
+                        <div class="card stat-card neutral animate-fadeIn" style="animation-delay: 0.1s;">
+                            <div class="stat-icon neutral">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                                    <line x1="1" y1="10" x2="23" y2="10"></line>
+                                </svg>
+                            </div>
+                            <p class="stat-label">Saldo Atual</p>
+                            <h3 class="stat-value" id="balanceValue">R$ 0,00</h3>
+                            <span class="stat-change positive" id="balanceChange">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                                    <polyline points="17 6 23 6 23 12"></polyline>
+                                </svg>
+                                <span>+12% vs mês anterior</span>
+                            </span>
+                        </div>
+
+                        <!-- Receitas -->
+                        <div class="card stat-card positive animate-fadeIn" style="animation-delay: 0.2s;">
+                            <div class="stat-icon positive">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                </svg>
+                            </div>
+                            <p class="stat-label">Receitas do Mês</p>
+                            <h3 class="stat-value text-success" id="incomeValue">R$ 0,00</h3>
+                            <span class="stat-change positive">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                                    <polyline points="17 6 23 6 23 12"></polyline>
+                                </svg>
+                                <span id="incomeTransactions">0 transações</span>
+                            </span>
+                        </div>
+
+                        <!-- Despesas -->
+                        <div class="card stat-card negative animate-fadeIn" style="animation-delay: 0.3s;">
+                            <div class="stat-icon negative">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="8" x2="12" y2="16"></line>
+                                    <line x1="8" y1="12" x2="16" y2="12"></line>
+                                </svg>
+                            </div>
+                            <p class="stat-label">Despesas do Mês</p>
+                            <h3 class="stat-value text-danger" id="expenseValue">R$ 0,00</h3>
+                            <span class="stat-change negative">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline>
+                                    <polyline points="17 18 23 18 23 12"></polyline>
+                                </svg>
+                                <span id="expenseTransactions">0 transações</span>
+                            </span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Minhas Contas -->
+                <section class="accounts-section mb-8 animate-fadeIn" style="animation-delay: 0.35s;">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">💳 Minhas Contas</h4>
+                            <button class="btn btn-outline btn-sm" id="addAccountBtn">
+                                <span style="margin-right: 4px;">+</span> Nova Conta
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="accounts-grid" id="accountsList">
+                                <!-- Contas serão inseridas aqui dinamicamente -->
+                                <div class="empty-state">
+                                    <p class="empty-state-description">Nenhuma conta cadastrada.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Alerts Section -->
+                <section class="alerts-section mb-8">
+                    <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
+                        <!-- Contas Atrasadas -->
+                        <div class="card animate-fadeIn" style="animation-delay: 0.4s;">
+                            <div class="card-header">
+                                <h4 class="card-title">🔴 Contas Atrasadas</h4>
+                                <span class="badge badge-danger" id="overdueCount">0</span>
+                            </div>
+                            <div class="card-body" id="overdueList">
+                                <div class="empty-state" style="padding: var(--space-6);">
+                                    <div class="empty-state-icon">✅</div>
+                                    <p class="empty-state-title">Tudo em dia!</p>
+                                    <p class="empty-state-description">Você não tem contas atrasadas.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Próxima a Vencer -->
+                        <div class="card animate-fadeIn" style="animation-delay: 0.5s;">
+                            <div class="card-header">
+                                <h4 class="card-title">📅 Próxima a Vencer</h4>
+                            </div>
+                            <div class="card-body" id="upcomingBill">
+                                <div class="empty-state" style="padding: var(--space-6);">
+                                    <div class="empty-state-icon">📭</div>
+                                    <p class="empty-state-title">Nenhuma conta</p>
+                                    <p class="empty-state-description">Cadastre suas despesas.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Charts Section -->
+                <section class="charts-section mb-8">
+                    <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));">
+                        <!-- Gráficos com Tabs -->
+                        <div class="card animate-fadeIn" style="animation-delay: 0.6s;">
+                            <div class="card-header">
+                                <h4 class="card-title" id="chartTitle">📊 Gastos por Categoria</h4>
+                            </div>
+
+                            <!-- Tabs de Seleção -->
+                            <div class="chart-tabs">
+                                <button class="chart-tab active" data-view="category">
+                                    <span class="tab-icon">🥧</span>
+                                    <span class="tab-text">Categorias</span>
+                                </button>
+                                <button class="chart-tab" data-view="bar">
+                                    <span class="tab-icon">📊</span>
+                                    <span class="tab-text">Comparativo</span>
+                                </button>
+                                <button class="chart-tab" data-view="line">
+                                    <span class="tab-icon">📈</span>
+                                    <span class="tab-text">Evolução</span>
+                                </button>
+                            </div>
+
+                            <div class="card-body">
+                                <!-- Gráfico de Pizza (Categorias) -->
+                                <div class="chart-container" id="categoryChartContainer"
+                                    style="position: relative; height: 300px;">
+                                    <canvas id="categoryChart"></canvas>
+                                </div>
+
+                                <!-- Gráfico de Barras (Comparativo Mensal) -->
+                                <div class="chart-container d-none" id="barChartContainer"
+                                    style="position: relative; height: 300px;">
+                                    <canvas id="barChart"></canvas>
+                                </div>
+
+                                <!-- Gráfico de Linha (Evolução do Saldo) -->
+                                <div class="chart-container d-none" id="lineChartContainer"
+                                    style="position: relative; height: 300px;">
+                                    <canvas id="lineChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Últimas Transações -->
+                        <div class="card animate-fadeIn" style="animation-delay: 0.7s;">
+                            <div class="card-header">
+                                <h4 class="card-title">💳 Últimas Transações</h4>
+                                <a href="transacoes.html" class="btn btn-ghost btn-sm">Ver todas</a>
+                            </div>
+                            <div class="card-body" id="recentTransactions">
+                                <div class="empty-state" style="padding: var(--space-6);">
+                                    <div class="empty-state-icon">💸</div>
+                                    <p class="empty-state-title">Sem transações</p>
+                                    <p class="empty-state-description">Comece cadastrando receitas e despesas.</p>
+                                    <a href="transacoes.html" class="btn btn-primary mt-4">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        </svg>
+                                        <span>Nova Transação</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Metas de Economia -->
+                <section class="goal-section mb-8 animate-fadeIn" style="animation-delay: 0.8s;">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">🎯 Metas de Economia</h4>
+                            <button class="btn btn-primary btn-sm" id="addGoalBtn">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                                <span>Nova Meta</span>
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <!-- Empty State -->
+                            <div class="empty-state" id="goalEmpty">
+                                <div class="empty-state-icon">🎯</div>
+                                <p class="empty-state-title">Defina uma meta</p>
+                                <p class="empty-state-description">Crie metas para economizar e acompanhe seu progresso.
+                                </p>
+                            </div>
+
+                            <!-- Goals List -->
+                            <div class="goals-list d-none" id="goalsList">
+                                <!-- Metas serão inseridas aqui dinamicamente -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- FAB - Floating Action Button -->
+    <a href="transacoes.html?action=new" class="fab" id="fabNewTransaction">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+    </a>
+
+    <!-- Modal de Nova Meta -->
+    <div class="modal-overlay" id="goalModal">
+        <div class="modal" style="max-width: 450px;">
+            <div class="modal-header">
+                <h3 class="modal-title" id="goalModalTitle">🎯 Nova Meta</h3>
+                <button class="modal-close" id="closeGoalModal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="goalForm">
+                    <input type="hidden" id="goalId">
+
+                    <div class="form-group">
+                        <label for="goalName" class="form-label required">Nome da Meta</label>
+                        <input type="text" id="goalNameInput" class="form-input"
+                            placeholder="Ex: Viagem, Reserva de Emergência..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="goalTarget" class="form-label required">Valor Alvo</label>
+                        <div class="input-group">
+                            <span class="input-icon">R$</span>
+                            <input type="number" id="goalTargetInput" class="form-input" placeholder="0,00" step="0.01"
+                                min="1" required style="padding-left: 50px;">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="goalDeadline" class="form-label">Data Limite</label>
+                        <input type="date" id="goalDeadlineInput" class="form-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="goalIcon" class="form-label">Ícone</label>
+                        <div class="goal-icons d-flex gap-2 flex-wrap">
+                            <label class="icon-option">
+                                <input type="radio" name="goalIcon" value="🎯" checked>
+                                <span class="icon-btn">🎯</span>
+                            </label>
+                            <label class="icon-option">
+                                <input type="radio" name="goalIcon" value="✈️">
+                                <span class="icon-btn">✈️</span>
+                            </label>
+                            <label class="icon-option">
+                                <input type="radio" name="goalIcon" value="🚗">
+                                <span class="icon-btn">🚗</span>
+                            </label>
+                            <label class="icon-option">
+                                <input type="radio" name="goalIcon" value="🏠">
+                                <span class="icon-btn">🏠</span>
+                            </label>
+                            <label class="icon-option">
+                                <input type="radio" name="goalIcon" value="📱">
+                                <span class="icon-btn">📱</span>
+                            </label>
+                            <label class="icon-option">
+                                <input type="radio" name="goalIcon" value="💻">
+                                <span class="icon-btn">💻</span>
+                            </label>
+                            <label class="icon-option">
+                                <input type="radio" name="goalIcon" value="🎓">
+                                <span class="icon-btn">🎓</span>
+                            </label>
+                            <label class="icon-option">
+                                <input type="radio" name="goalIcon" value="💰">
+                                <span class="icon-btn">💰</span>
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-ghost" id="cancelGoalBtn">Cancelar</button>
+                <button type="submit" form="goalForm" class="btn btn-primary">
+                    <span>Salvar Meta</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Depósito -->
+    <div class="modal-overlay" id="depositModal">
+        <div class="modal" style="max-width: 400px;">
+            <div class="modal-header">
+                <h3 class="modal-title">💵 Adicionar Depósito</h3>
+                <button class="modal-close" id="closeDepositModal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="depositForm">
+                    <input type="hidden" id="depositGoalId">
+
+                    <div class="goal-deposit-info text-center mb-4">
+                        <span class="deposit-goal-icon" id="depositGoalIcon">🎯</span>
+                        <h4 id="depositGoalName">Nome da Meta</h4>
+                        <p class="text-muted text-sm">
+                            Progresso: <span id="depositGoalProgress">R$ 0 / R$ 1.000</span>
+                        </p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="depositAmount" class="form-label required">Valor do Depósito</label>
+                        <div class="input-group">
+                            <span class="input-icon">R$</span>
+                            <input type="number" id="depositAmount" class="form-input" placeholder="0,00" step="0.01"
+                                min="0.01" required style="padding-left: 50px;">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-ghost" id="cancelDepositBtn">Cancelar</button>
+                <button type="submit" form="depositForm" class="btn btn-success">
+                    <span>💵 Depositar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Conta -->
+    <div class="modal-overlay" id="accountModal">
+        <div class="modal" style="max-width: 450px;">
+            <div class="modal-header">
+                <h3 class="modal-title" id="accountModalTitle">💳 Nova Conta</h3>
+                <button class="modal-close" id="closeAccountModal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="accountForm">
+                    <input type="hidden" id="accountId">
+
+                    <div class="form-group">
+                        <label for="accountName" class="form-label required">Nome da Conta</label>
+                        <input type="text" id="accountName" class="form-input"
+                            placeholder="Ex: Nubank, Carteira, Banco do Brasil..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="accountType" class="form-label required">Tipo</label>
+                        <select id="accountType" class="form-select" required>
+                            <option value="checking">🏦 Conta Corrente</option>
+                            <option value="savings">🐷 Poupança</option>
+                            <option value="wallet">💵 Carteira (Dinheiro)</option>
+                            <option value="investment">📈 Investimentos</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="initialBalance" class="form-label required">Saldo Inicial</label>
+                        <div class="input-group">
+                            <span class="input-icon">R$</span>
+                            <input type="number" id="initialBalance" class="form-input" placeholder="0,00" step="0.01"
+                                required style="padding-left: 50px;">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Cor</label>
+                        <div class="color-options d-flex gap-2 flex-wrap">
+                            <label class="color-option">
+                                <input type="radio" name="accountColor" value="#3B82F6" checked>
+                                <span class="color-circle" style="background-color: #3B82F6;"></span>
+                            </label>
+                            <label class="color-option">
+                                <input type="radio" name="accountColor" value="#10B981">
+                                <span class="color-circle" style="background-color: #10B981;"></span>
+                            </label>
+                            <label class="color-option">
+                                <input type="radio" name="accountColor" value="#F59E0B">
+                                <span class="color-circle" style="background-color: #F59E0B;"></span>
+                            </label>
+                            <label class="color-option">
+                                <input type="radio" name="accountColor" value="#EF4444">
+                                <span class="color-circle" style="background-color: #EF4444;"></span>
+                            </label>
+                            <label class="color-option">
+                                <input type="radio" name="accountColor" value="#8B5CF6">
+                                <span class="color-circle" style="background-color: #8B5CF6;"></span>
+                            </label>
+                            <label class="color-option">
+                                <input type="radio" name="accountColor" value="#EC4899">
+                                <span class="color-circle" style="background-color: #EC4899;"></span>
+                            </label>
+                            <label class="color-option">
+                                <input type="radio" name="accountColor" value="#6B7280">
+                                <span class="color-circle" style="background-color: #6B7280;"></span>
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-ghost" id="cancelAccountBtn">Cancelar</button>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-danger d-none" id="deleteAccountBtn">Excluir</button>
+                    <button type="submit" form="accountForm" class="btn btn-primary">
+                        <span>Salvar Conta</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/seed-data.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/theme.js"></script>
+
+    <style>
+        /* Estilos específicos do Dashboard */
+        .greeting-section .health-card {
+            max-width: 600px;
+        }
+
+        .header-title {
+            font-size: var(--text-xl);
+        }
+
+        /* Stats com cores de texto */
+        .text-success {
+            color: var(--color-success) !important;
+        }
+
+        .text-danger {
+            color: var(--color-danger) !important;
+        }
+
+        /* FAB */
+        .fab {
+            position: fixed;
+            bottom: var(--space-8);
+            right: var(--space-8);
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+            transition: all var(--transition-fast);
+            z-index: 100;
+        }
+
+        .fab:hover {
+            transform: scale(1.1) rotate(90deg);
+            text-decoration: none;
+        }
+
+        /* Tabs de Gráficos */
+        .chart-tabs {
+            display: flex;
+            gap: var(--space-2);
+            padding: 0 var(--space-5);
+            padding-bottom: var(--space-4);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .chart-tab {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-2) var(--space-4);
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            color: var(--text-secondary);
+            font-size: var(--text-sm);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .chart-tab:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--border-color-light);
+        }
+
+        .chart-tab.active {
+            background: var(--color-primary);
+            border-color: var(--color-primary);
+            color: white;
+        }
+
+        .chart-tab .tab-icon {
+            font-size: 1rem;
+        }
+
+        @media (max-width: 480px) {
+            .chart-tabs {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .chart-tab .tab-text {
+                display: none;
+            }
+
+            .chart-tab {
+                padding: var(--space-2) var(--space-3);
+            }
+        }
+
+        /* Responsivo */
+        @media (max-width: 1023px) {
+            .main-content {
+                margin-left: 0;
+            }
+
+            .header {
+                left: 0;
+            }
+
+            #menuToggle {
+                display: flex !important;
+            }
+
+            .charts-section .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 639px) {
+            .stats-section .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-right .form-select {
+                display: none;
+            }
+
+            .fab {
+                bottom: var(--space-4);
+                right: var(--space-4);
+                width: 56px;
+                height: 56px;
+            }
+        }
+
+        /* Lista de transações recentes */
+        .transaction-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            padding: var(--space-3) 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+
+        .transaction-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .transaction-info {
+            flex: 1;
+        }
+
+        .transaction-name {
+            font-weight: var(--font-medium);
+            margin-bottom: var(--space-1);
+        }
+
+        .transaction-category {
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+        }
+
+        .transaction-amount {
+            font-weight: var(--font-bold);
+            font-family: var(--font-mono);
+        }
+
+        .transaction-amount.income {
+            color: var(--color-success);
+        }
+
+        .transaction-amount.expense {
+            color: var(--color-danger);
+        }
+
+        /* Sidebar footer */
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: var(--space-4);
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* === ESTILOS DE METAS === */
+        .goals-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+        }
+
+        .goal-card {
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            border: 1px solid var(--border-color);
+            transition: all var(--transition-fast);
+        }
+
+        .goal-card:hover {
+            border-color: var(--border-color-light);
+        }
+
+        .goal-card.completed {
+            border-color: var(--color-success);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .goal-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            margin-bottom: var(--space-3);
+        }
+
+        .goal-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-lg);
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .goal-info {
+            flex: 1;
+        }
+
+        .goal-name {
+            font-weight: var(--font-semibold);
+            margin-bottom: var(--space-1);
+        }
+
+        .goal-deadline {
+            font-size: var(--text-xs);
+            color: var(--text-muted);
+        }
+
+        .goal-actions {
+            display: flex;
+            gap: var(--space-2);
+        }
+
+        .goal-values {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--space-2);
+            font-size: var(--text-sm);
+        }
+
+        .goal-current {
+            font-weight: var(--font-semibold);
+            color: var(--color-primary);
+        }
+
+        .goal-target {
+            color: var(--text-muted);
+        }
+
+        .progress.goal-progress-bar {
+            height: 10px;
+            margin-bottom: var(--space-2);
+        }
+
+        .goal-percentage {
+            text-align: center;
+            font-weight: var(--font-bold);
+            font-size: var(--text-lg);
+            color: var(--color-primary);
+        }
+
+        .goal-card.completed .goal-percentage {
+            color: var(--color-success);
+        }
+
+        /* Seletor de ícones */
+        .icon-option {
+            cursor: pointer;
+        }
+
+        .icon-option input {
+            display: none;
+        }
+
+        .icon-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--border-color);
+            font-size: 1.25rem;
+            transition: all var(--transition-fast);
+        }
+
+        .icon-btn:hover {
+            border-color: var(--border-color-light);
+            transform: scale(1.05);
+        }
+
+        .icon-option input:checked+.icon-btn {
+            border-color: var(--color-primary);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        /* Modal depósito */
+        .goal-deposit-info {
+            padding: var(--space-4);
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-lg);
+        }
+
+        .deposit-goal-icon {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: var(--space-2);
+        }
+
+        .btn-success {
+            background: var(--color-success);
+            color: white;
+            border: none;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        /* === ESTILOS DE LISTA DE CONTAS === */
+        .accounts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: var(--space-4);
+        }
+
+        .account-card {
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            border: 1px solid var(--border-color);
+            transition: all var(--transition-fast);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .account-card:hover {
+            border-color: var(--border-color-light);
+            transform: translateY(-2px);
+        }
+
+        .account-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: var(--account-color, var(--color-primary));
+        }
+
+        .account-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--space-3);
+        }
+
+        .account-icon-wrapper {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-lg);
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .account-title {
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+            margin-bottom: var(--space-1);
+        }
+
+        .account-name {
+            font-weight: var(--font-semibold);
+            color: var(--text-main);
+            font-size: var(--text-base);
+        }
+
+        .account-balance {
+            font-size: var(--text-xl);
+            font-weight: var(--font-bold);
+            font-family: var(--font-mono);
+            color: var(--text-main);
+        }
+
+        /* Seletor de cores */
+        .color-option {
+            cursor: pointer;
+        }
+
+        .color-option input {
+            display: none;
+        }
+
+        .color-circle {
+            display: block;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            transition: all var(--transition-fast);
+        }
+
+        .color-option input:checked+.color-circle {
+            border-color: white;
+            box-shadow: 0 0 0 2px var(--color-primary);
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 640px) {
+            .accounts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+
+</html>

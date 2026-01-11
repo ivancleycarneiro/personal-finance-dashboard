@@ -1,0 +1,25 @@
+    /**
+     * Popula selects de contas
+     */
+    populateAccountSelects() {
+        const accounts = Storage.getAccounts();
+        const selects = ['accountId', 'sourceAccount', 'destinationAccount'];
+        
+        selects.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                const currentVal = el.value;
+                el.innerHTML = '<option value="">Selecione...</option>';
+                accounts.forEach(acc => {
+                    el.innerHTML += `<option value="${acc.id}">${acc.icon} ${acc.name} (${Storage.formatCurrency(acc.currentBalance)})</option>`;
+                });
+                // Tenta restaurar valor ou seleciona o primeiro se for single
+                if (currentVal) {
+                    el.value = currentVal;
+                } else if (id === 'accountId' && accounts.length > 0) {
+                     // Auto-select first account for convenience
+                     el.value = accounts[0].id;
+                }
+            }
+        });
+    },

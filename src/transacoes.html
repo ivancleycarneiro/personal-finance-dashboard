@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Transações - Personal Finance - Gerencie suas receitas e despesas">
+    <meta name="keywords" content="transações, receitas, despesas, controle financeiro">
+    <meta name="author" content="Personal Finance">
+
+    <title>Transações - Personal Finance</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <span style="font-size: 2rem;">💰</span>
+                <h1>Finance</h1>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="index.html" class="nav-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="transacoes.html" class="nav-item active">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <line x1="12" y1="1" x2="12" y2="23"></line>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                            <span>Transações</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="orcamentos.html" class="nav-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+                                <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+                            </svg>
+                            <span>Orçamentos</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="login.html" class="nav-item" id="logoutBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    <span>Sair</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left d-flex align-center gap-4">
+                    <button class="btn-icon btn-ghost d-none" id="menuToggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                    <div>
+                        <h2 class="header-title m-0">Transações</h2>
+                        <p class="header-subtitle text-muted text-sm m-0">Gerencie suas receitas e despesas</p>
+                    </div>
+                </div>
+
+
+
+                <div class="header-right d-flex align-center gap-4">
+                    <button class="btn btn-ghost" id="exportCsvBtn" title="Exportar CSV">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </button>
+                    <button class="btn btn-ghost" id="printReportBtn" title="Imprimir Relatório">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                            <rect x="6" y="14" width="12" height="8"></rect>
+                        </svg>
+                    </button>
+                    <button class="btn btn-primary" id="newTransactionBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        <span>Nova Transação</span>
+                    </button>
+
+                    <!-- User Dropdown (Adicionado) -->
+                    <div class="user-dropdown-container" id="userMenuBtn">
+                        <div class="d-flex align-center gap-3">
+                            <div class="avatar" id="userAvatar">
+                                <span id="userInitials">U</span>
+                            </div>
+                        </div>
+
+                        <!-- Dropdown Menu -->
+                        <div class="user-dropdown-menu" id="userMenu">
+                            <div class="dropdown-header">
+                                <span class="dropdown-user-name" id="dropdownUserName">Usuário</span>
+                                <span class="dropdown-user-email" id="dropdownUserEmail">email@exemplo.com</span>
+                            </div>
+
+                            <a href="perfil.html" class="dropdown-item">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                                Meu Perfil
+                            </a>
+
+
+                            <div class="dropdown-divider"></div>
+
+                            <a href="#" class="dropdown-item text-danger" onclick="Auth.logout()">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                    <polyline points="16 17 21 12 16 7"></polyline>
+                                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                                </svg>
+                                Sair
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    const btn = document.getElementById('userMenuBtn');
+                    const menu = document.getElementById('userMenu');
+                    if (btn && menu) {
+                        btn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            menu.classList.toggle('show');
+                        });
+                        document.addEventListener('click', () => {
+                            menu.classList.remove('show');
+                        });
+                        const user = (typeof Auth.getCurrentUser === 'function') ? Auth.getCurrentUser() : Auth.getSession();
+                        if (user) {
+                            const emailEl = document.getElementById('dropdownUserEmail');
+                            const nameEl = document.getElementById('dropdownUserName');
+                            if (emailEl) emailEl.textContent = user.email;
+                            if (nameEl) nameEl.textContent = user.name;
+                            const initialsEl = document.getElementById('userInitials');
+                            if (initialsEl && Auth.getInitials) initialsEl.textContent = Auth.getInitials(user.name);
+                        }
+                    }
+                });
+            </script>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Filtros -->
+                <section class="filters-section mb-6 animate-fadeIn">
+                    <div class="card">
+                        <div class="d-flex flex-wrap gap-4 align-center justify-between">
+                            <div class="d-flex flex-wrap gap-4">
+                                <!-- Tipo -->
+                                <select class="form-input form-select" id="filterType"
+                                    style="width: auto; min-width: 140px;">
+                                    <option value="">Todos os tipos</option>
+                                    <option value="income">💵 Receitas</option>
+                                    <option value="expense">💸 Despesas</option>
+                                </select>
+
+                                <!-- Categoria -->
+                                <select class="form-input form-select" id="filterCategory"
+                                    style="width: auto; min-width: 160px;">
+                                    <option value="">Todas categorias</option>
+                                </select>
+
+                                <!-- Status -->
+                                <select class="form-input form-select" id="filterStatus"
+                                    style="width: auto; min-width: 140px;">
+                                    <option value="">Todos status</option>
+                                    <option value="paid">✅ Pago</option>
+                                    <option value="pending">⏳ Pendente</option>
+                                </select>
+
+                                <!-- Conta -->
+                                <select class="form-input form-select" id="filterAccount"
+                                    style="width: auto; min-width: 140px;">
+                                    <option value="">Todas as contas</option>
+                                </select>
+
+                                <!-- Período -->
+                                <input type="month" class="form-input" id="filterMonth" style="width: auto;">
+                            </div>
+
+                            <button class="btn btn-ghost" id="clearFilters">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                                <span>Limpar</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Resumo Rápido -->
+                <section class="quick-summary mb-6">
+                    <div class="cards-grid cards-grid-3">
+                        <div class="card stat-card positive animate-fadeIn" style="animation-delay: 0.1s;">
+                            <div class="d-flex align-center gap-3">
+                                <div class="stat-icon positive" style="width: 40px; height: 40px;">📈</div>
+                                <div>
+                                    <p class="stat-label m-0">Receitas</p>
+                                    <h4 class="stat-value text-success m-0" id="totalIncome"
+                                        style="font-size: var(--text-xl);">
+                                        R$ 0,00</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card stat-card negative animate-fadeIn" style="animation-delay: 0.15s;">
+                            <div class="d-flex align-center gap-3">
+                                <div class="stat-icon negative" style="width: 40px; height: 40px;">📉</div>
+                                <div>
+                                    <p class="stat-label m-0">Despesas</p>
+                                    <h4 class="stat-value text-danger m-0" id="totalExpenses"
+                                        style="font-size: var(--text-xl);">R$ 0,00</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card stat-card neutral animate-fadeIn" style="animation-delay: 0.2s;">
+                            <div class="d-flex align-center gap-3">
+                                <div class="stat-icon neutral" style="width: 40px; height: 40px;">💰</div>
+                                <div>
+                                    <p class="stat-label m-0">Saldo</p>
+                                    <h4 class="stat-value m-0" id="totalBalance" style="font-size: var(--text-xl);">R$
+                                        0,00</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Lista de Transações -->
+                <section class="transactions-section animate-fadeIn" style="animation-delay: 0.25s;">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">📋 Lista de Transações</h4>
+                            <span class="badge badge-primary" id="transactionCount">0 transações</span>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-container" id="transactionsTableContainer">
+                                <table class="table" id="transactionsTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Data</th>
+                                            <th>Descrição</th>
+                                            <th>Categoria</th>
+                                            <th>Status</th>
+                                            <th>Valor</th>
+                                            <th>Ações</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="transactionsBody">
+                                        <!-- Transações serão inseridas aqui -->
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Empty State -->
+                            <div class="empty-state d-none" id="emptyState">
+                                <div class="empty-state-icon">💸</div>
+                                <p class="empty-state-title">Nenhuma transação encontrada</p>
+                                <p class="empty-state-description">Comece adicionando suas receitas e despesas.</p>
+                                <button class="btn btn-primary mt-4" id="emptyNewBtn">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                    <span>Nova Transação</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de Nova/Editar Transação -->
+    <div class="modal-overlay" id="transactionModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Nova Transação</h3>
+                <button class="modal-close" id="closeModal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="transactionForm">
+                    <input type="hidden" id="transactionId" name="id">
+
+                    <!-- Tipo de Transação -->
+                    <div class="form-group">
+                        <label class="form-label required">Tipo</label>
+                        <div class="d-flex gap-4">
+                            <label class="type-option">
+                                <input type="radio" name="type" value="income" required>
+                                <span class="type-btn income">
+                                    <span class="type-icon">💵</span>
+                                    <span>Receita</span>
+                                </span>
+                            </label>
+                            <label class="type-option">
+                                <input type="radio" name="type" value="expense" required>
+                                <span class="type-btn expense">
+                                    <span class="type-icon">💸</span>
+                                    <span>Despesa</span>
+                                </span>
+                            </label>
+                            <label class="type-option">
+                                <input type="radio" name="type" value="transfer" required>
+                                <span class="type-btn transfer">
+                                    <span class="type-icon">↔️</span>
+                                    <span>Transferência</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Conta (para Receita/Despesa) -->
+                    <div class="form-group" id="singleAccountField">
+                        <label for="accountId" class="form-label required">Conta</label>
+                        <select id="accountId" name="accountId" class="form-input form-select">
+                            <option value="">Selecione...</option>
+                        </select>
+                    </div>
+
+                    <!-- Descrição -->
+                    <div class="form-group">
+                        <label for="description" class="form-label required">Descrição</label>
+                        <input type="text" id="description" name="description" class="form-input"
+                            placeholder="Ex: Salário, Aluguel, Mercado..." required>
+                    </div>
+
+                    <!-- Valor e Data -->
+                    <div class="d-flex gap-4">
+                        <div class="form-group" style="flex: 1;">
+                            <label for="value" class="form-label required">Valor</label>
+                            <div class="input-group">
+                                <span class="input-icon">R$</span>
+                                <input type="number" id="value" name="value" class="form-input" placeholder="0,00"
+                                    step="0.01" min="0.01" required style="padding-left: 50px;">
+                            </div>
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label for="date" class="form-label required">Data</label>
+                            <input type="date" id="date" name="date" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <!-- Campos de Transferência -->
+                    <div id="transferFields" class="d-none mb-4">
+                        <div class="d-flex gap-4">
+                            <div class="form-group" style="flex: 1;">
+                                <label for="sourceAccount" class="form-label required">De (Origem)</label>
+                                <select id="sourceAccount" name="sourceAccount" class="form-input form-select">
+                                    <option value="">Selecione...</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label for="destinationAccount" class="form-label required">Para (Destino)</label>
+                                <select id="destinationAccount" name="destinationAccount"
+                                    class="form-input form-select">
+                                    <option value="">Selecione...</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Categoria e Subcategoria -->
+                    <div class="d-flex gap-4" id="categoryFields">
+                        <div class="form-group" style="flex: 1;">
+                            <label for="category" class="form-label required">Categoria</label>
+                            <select id="category" name="category" class="form-input form-select" required>
+                                <option value="">Selecione...</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="flex: 1;" id="subcategoryGroup">
+                            <label for="subcategory" class="form-label">Subcategoria</label>
+                            <select id="subcategory" name="subcategory" class="form-input form-select">
+                                <option value="">Selecione...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Opções de Despesa -->
+                    <div id="expenseOptions" class="d-none">
+                        <!-- Data de Vencimento -->
+                        <div class="form-group">
+                            <label for="dueDate" class="form-label">Data de Vencimento</label>
+                            <input type="date" id="dueDate" name="dueDate" class="form-input">
+                        </div>
+
+                        <!-- Status e Tipo -->
+                        <div class="d-flex gap-4">
+                            <div class="form-group" style="flex: 1;">
+                                <label for="status" class="form-label">Status</label>
+                                <select id="status" name="status" class="form-input form-select">
+                                    <option value="pending">⏳ Pendente</option>
+                                    <option value="paid">✅ Pago</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label">Tipo de Despesa</label>
+                                <label class="form-check mt-2">
+                                    <input type="checkbox" class="form-check-input" id="isFixed" name="isFixed">
+                                    <span class="form-check-label">Despesa Fixa (mensal)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Parcelamento -->
+                        <div class="form-group">
+                            <label class="form-check">
+                                <input type="checkbox" class="form-check-input" id="isInstallment" name="isInstallment">
+                                <span class="form-check-label">É parcelado</span>
+                            </label>
+                        </div>
+
+                        <div class="d-flex gap-4 d-none" id="installmentFields">
+                            <div class="form-group" style="flex: 1;">
+                                <label for="currentInstallment" class="form-label">Parcela Atual</label>
+                                <input type="number" id="currentInstallment" name="currentInstallment"
+                                    class="form-input" min="1" value="1">
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label for="totalInstallments" class="form-label">Total de Parcelas</label>
+                                <input type="number" id="totalInstallments" name="totalInstallments" class="form-input"
+                                    min="2" value="12">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Comprovante de Pagamento -->
+                    <div class="form-group">
+                        <label class="form-label">📎 Comprovante</label>
+                        <div class="attachment-dropzone" id="attachmentDropzone">
+                            <input type="file" id="attachmentInput" accept="image/*,.pdf" class="d-none">
+                            <div class="dropzone-content" id="dropzoneContent">
+                                <div class="dropzone-icon">📷</div>
+                                <p class="dropzone-text">Clique ou arraste uma imagem</p>
+                                <span class="dropzone-hint">JPG, PNG ou PDF (máx. 2MB)</span>
+                            </div>
+                            <div class="dropzone-preview d-none" id="dropzonePreview">
+                                <img id="attachmentPreviewImg" src="" alt="Preview">
+                                <div class="preview-info">
+                                    <span class="preview-name" id="attachmentName">arquivo.jpg</span>
+                                    <span class="preview-size" id="attachmentSize">0 KB</span>
+                                </div>
+                                <button type="button" class="btn-remove-attachment" id="removeAttachment"
+                                    title="Remover">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alerta de erro -->
+                    <div class="alert alert-danger mt-4 d-none" id="formError">
+                        <span class="alert-icon">⚠️</span>
+                        <div class="alert-content">
+                            <span id="formErrorMessage">Erro ao salvar.</span>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-ghost" id="cancelBtn">Cancelar</button>
+                <button type="submit" form="transactionForm" class="btn btn-primary" id="saveBtn">
+                    <span>Salvar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmação de Exclusão -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal" style="max-width: 400px;">
+            <div class="modal-header">
+                <h3 class="modal-title">Confirmar Exclusão</h3>
+                <button class="modal-close" id="closeDeleteModal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body text-center">
+                <div style="font-size: 3rem; margin-bottom: var(--space-4);">🗑️</div>
+                <p>Tem certeza que deseja excluir esta transação?</p>
+                <p class="text-muted text-sm">Esta ação não pode ser desfeita.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-ghost" id="cancelDeleteBtn">Cancelar</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
+                    <span>Excluir</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Visualização de Comprovante -->
+    <div class="modal-overlay" id="attachmentViewModal">
+        <div class="modal" style="max-width: 700px;">
+            <div class="modal-header">
+                <h3 class="modal-title">📎 Comprovante</h3>
+                <button class="modal-close" id="closeAttachmentModal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="attachmentViewImg" src="" alt="Comprovante" class="attachment-view-img">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-ghost" id="closeAttachmentBtn">Fechar</button>
+                <a href="" download class="btn btn-primary" id="downloadAttachmentBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>Baixar</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/transactions.js"></script>
+
+    <style>
+        /* Estilos específicos da página de transações */
+        .header-title {
+            font-size: var(--text-xl);
+        }
+
+        /* Tipo de transação no form */
+        .type-option {
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .type-option input {
+            display: none;
+        }
+
+        .type-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+            padding: var(--space-4);
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--border-color);
+            transition: all var(--transition-fast);
+        }
+
+        .type-btn:hover {
+            border-color: var(--border-color-light);
+        }
+
+        .type-option input:checked+.type-btn.income {
+            border-color: var(--color-success);
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--color-success);
+        }
+
+        .type-option input:checked+.type-btn.expense {
+            border-color: var(--color-danger);
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--color-danger);
+        }
+
+        .type-option input:checked+.type-btn.transfer {
+            border-color: var(--color-primary);
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--color-primary);
+        }
+
+        .type-icon {
+            font-size: 1.25rem;
+        }
+
+        /* Tabela de transações */
+        .table .actions {
+            display: flex;
+            gap: var(--space-2);
+        }
+
+        .table .btn-icon {
+            width: 32px;
+            height: 32px;
+            padding: 0;
+        }
+
+        /* Bagges na tabela */
+        .table .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-1);
+        }
+
+        /* Text colors */
+        .text-success {
+            color: var(--color-success) !important;
+        }
+
+        .text-danger {
+            color: var(--color-danger) !important;
+        }
+
+        /* Sidebar footer */
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: var(--space-4);
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Responsivo */
+        @media (max-width: 1023px) {
+            .main-content {
+                margin-left: 0;
+            }
+
+            .header {
+                left: 0;
+            }
+
+            #menuToggle {
+                display: flex !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .filters-section .d-flex {
+                flex-direction: column;
+            }
+
+            .filters-section .form-select,
+            .filters-section .form-input {
+                width: 100% !important;
+            }
+
+            .quick-summary .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .table-container {
+                font-size: var(--text-sm);
+            }
+
+            .table th:nth-child(4),
+            .table td:nth-child(4) {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .table th:nth-child(3),
+            .table td:nth-child(3) {
+                display: none;
+            }
+        }
+
+        /* Estilos do Dropzone de Upload */
+        .attachment-dropzone {
+            border: 2px dashed var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: var(--space-6);
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            background: var(--bg-input);
+        }
+
+        .attachment-dropzone:hover,
+        .attachment-dropzone.dragover {
+            border-color: var(--color-primary);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .dropzone-icon {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-2);
+        }
+
+        .dropzone-text {
+            font-size: var(--text-base);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-1);
+        }
+
+        .dropzone-hint {
+            font-size: var(--text-xs);
+            color: var(--text-muted);
+        }
+
+        .dropzone-preview {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            padding: var(--space-2);
+        }
+
+        .dropzone-preview img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .preview-info {
+            flex: 1;
+            text-align: left;
+        }
+
+        .preview-name {
+            display: block;
+            font-weight: var(--font-medium);
+            color: var(--text-primary);
+            margin-bottom: var(--space-1);
+        }
+
+        .preview-size {
+            font-size: var(--text-xs);
+            color: var(--text-muted);
+        }
+
+        .btn-remove-attachment {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(239, 68, 68, 0.1);
+            border: none;
+            border-radius: var(--radius-lg);
+            color: var(--color-danger);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .btn-remove-attachment:hover {
+            background: rgba(239, 68, 68, 0.2);
+        }
+
+        /* Indicador de comprovante na tabela */
+        .attachment-indicator {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: transform var(--transition-fast);
+        }
+
+        .attachment-indicator:hover {
+            transform: scale(1.2);
+        }
+
+        /* Modal de visualização */
+        .attachment-view-img {
+            max-width: 100%;
+            max-height: 60vh;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+        }
+    </style>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/transactions.js"></script>
+    <script src="js/seed-data.js"></script>
+    <script src="js/theme.js"></script>
+</body>
+
+</html>

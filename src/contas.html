@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minhas Contas - Personal Finance</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .accounts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .account-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .account-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .account-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .add-account-card {
+            border: 2px dashed var(--border-color);
+            background: transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 200px;
+            color: var(--text-muted);
+        }
+
+        .add-account-card:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+            background: rgba(59, 130, 246, 0.05);
+            /* Blue tint */
+        }
+
+        .account-actions {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .account-card:hover .account-actions {
+            opacity: 1;
+        }
+
+        .color-dot {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .color-dot.selected {
+            border-color: white;
+            box-shadow: 0 0 0 2px var(--color-primary);
+        }
+    </style>
+</head>
+
+<body class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">💰</span>
+            <span class="brand-name">Finanças</span>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+            <a href="transacoes.html" class="nav-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20v-6M6 20V10M18 20V4"></path>
+                </svg>
+                <span>Transações</span>
+            </a>
+            <a href="orcamentos.html" class="nav-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+                    <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+                </svg>
+                <span>Orçamentos</span>
+            </a>
+            <a href="contas.html" class="nav-item active">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                    <line x1="1" y1="10" x2="23" y2="10"></line>
+                </svg>
+                <span>Contas</span>
+            </a>
+
+        </nav>
+
+        <div class="user-profile">
+            <a href="#" class="nav-item" onclick="Auth.logout()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                <span>Sair</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="header">
+            <div class="header-left">
+                <h2 class="header-title">Minhas Contas</h2>
+                <p class="header-subtitle">Gerencie suas carteiras e contas bancárias</p>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-primary" onclick="Accounts.openModal()">
+                    <span class="mr-2">+</span> Nova Conta
+                </button>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <div id="accounts-grid" class="accounts-grid animate-fadeIn">
+                <!-- Contas serão renderizadas aqui -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Nova/Editar Conta -->
+    <div class="modal-overlay" id="accountModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Nova Conta</h3>
+                <button class="btn-icon" onclick="Accounts.closeModal()">✕</button>
+            </div>
+            <form id="accountForm" onsubmit="Accounts.handleSave(event)">
+                <input type="hidden" id="accId">
+
+                <div class="form-group">
+                    <label class="form-label">Nome da Conta</label>
+                    <input type="text" id="accName" class="form-input" placeholder="Ex: Nubank, Carteira..." required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Tipo</label>
+                    <select id="accType" class="form-input form-select" required>
+                        <option value="bank">Conta Bancária</option>
+                        <option value="wallet">Carteira / Dinheiro</option>
+                        <option value="investment">Investimento</option>
+                        <option value="other">Outro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Saldo Inicial / Atual</label>
+                    <input type="number" id="accBalance" class="form-input" placeholder="0.00" step="0.01" required>
+                    <small class="text-muted text-xs">Ajustar este valor criará uma transação de ajuste automaticamente
+                        se a conta já existir.</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Cor</label>
+                    <div class="d-flex gap-2 mt-2" id="colorPicker">
+                        <!-- Gerado via JS ou Hardcoded -->
+                        <div class="color-dot" style="background: #3B82F6" onclick="Accounts.selectColor('#3B82F6')"
+                            data-color="#3B82F6"></div>
+                        <div class="color-dot" style="background: #10B981" onclick="Accounts.selectColor('#10B981')"
+                            data-color="#10B981"></div>
+                        <div class="color-dot" style="background: #8B5CF6" onclick="Accounts.selectColor('#8B5CF6')"
+                            data-color="#8B5CF6"></div>
+                        <div class="color-dot" style="background: #F59E0B" onclick="Accounts.selectColor('#F59E0B')"
+                            data-color="#F59E0B"></div>
+                        <div class="color-dot" style="background: #EF4444" onclick="Accounts.selectColor('#EF4444')"
+                            data-color="#EF4444"></div>
+                        <div class="color-dot" style="background: #EC4899" onclick="Accounts.selectColor('#EC4899')"
+                            data-color="#EC4899"></div>
+                        <div class="color-dot" style="background: #6B7280" onclick="Accounts.selectColor('#6B7280')"
+                            data-color="#6B7280"></div>
+                    </div>
+                    <input type="hidden" id="accColor" value="#3B82F6">
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-ghost" onclick="Accounts.closeModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/accounts.js"></script>
+</body>
+
+</html>
